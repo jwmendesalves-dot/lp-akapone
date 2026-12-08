@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Akapone Poker Clube</title>
+<meta name="description" content="Akapone Poker Clube: clube estilo home game no Consil, em Cuiabá. Torneios na semana, ranking da casa e mesa com os amigos.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#121110">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&family=Onest:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* estrutura e números seguem o prompt do "Forge Gate" (Embers Foundry), adaptados ao Akapone */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--deep:#121110;--dark:#1F1815;--soft:#D23A3A;--light:#EDE3DA;--u:min(100vw/1440,100vh/810);--s:calc(100vw/1440);--mb:0px}
+html,body{height:100%;overflow:hidden;background:var(--deep);color:var(--light)}
+body{font-family:Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+a{color:inherit;text-decoration:none}
+.wide{font-family:Archivo,sans-serif}
+
+.stage{position:fixed;inset:0;overflow:hidden;background:var(--deep)}
+.plate{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:center}
+.plate-s2{opacity:0}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(18,17,16,.78) 0%,rgba(18,17,16,.2) 22%,rgba(18,17,16,0) 40%,rgba(18,17,16,0) 75%,rgba(18,17,16,.45) 100%)}
+
+.fg{position:absolute;left:0;right:0;bottom:0;height:calc(810*var(--s));overflow:hidden;pointer-events:none}
+.word{position:absolute;left:calc(-14*var(--s));top:calc(470*var(--s));font-family:Archivo,sans-serif;font-stretch:125%;font-weight:600;font-size:calc(232*var(--s));line-height:1;letter-spacing:-.035em;white-space:nowrap;color:var(--light)}
+.word>span{display:inline-block;transform:scaleX(1.05);transform-origin:top left}
+.word i{display:inline-block;font-style:normal}
+.fg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 70%,rgba(18,17,16,.75))}
+.mounds{filter:brightness(.72) saturate(.9);position:absolute;left:0;bottom:0;width:100%;height:calc(810*var(--s)*.64 + var(--mb));object-fit:fill}
+.mound-l{clip-path:inset(0 50% 0 0)}
+.mound-r{clip-path:inset(0 0 0 50%)}
+
+header{position:absolute;z-index:5;top:0;left:0;right:0;height:calc(86*var(--u));display:flex;justify-content:space-between;align-items:center;padding:0 calc(30*var(--u)) 0 calc(26*var(--u))}
+.logo svg{width:max(40px,calc(52*var(--u)));display:block}
+header ul{position:absolute;left:calc(436*var(--u));top:50%;transform:translateY(-50%);display:flex;gap:calc(70*var(--u));list-style:none}
+header li{overflow:hidden}
+header li a{display:inline-block;padding:6px 0;line-height:14px;font-size:max(11px,calc(12.5*var(--u)));font-weight:500;letter-spacing:.02em;text-transform:uppercase;opacity:.92;transition:opacity .3s}
+header li a:hover{opacity:.6}
+.menu{display:flex;flex-direction:column;gap:max(6px,calc(9*var(--u)));width:max(28px,calc(32*var(--u)));background:none;border:0;cursor:pointer}
+.menu span{height:1.5px;background:var(--light)}
+
+.glyphs{position:absolute;z-index:4;left:calc(32*var(--u));top:calc(211*var(--u));display:flex;flex-direction:column;gap:calc(13.8*var(--u));color:rgba(237,227,218,.8);font-size:max(11px,calc(17*var(--u)));line-height:1}
+
+.h1,.s2{position:absolute;inset:0;pointer-events:none}
+.h1>*,.s2>*{pointer-events:auto}
+.h1 h1{position:absolute;left:calc(38*var(--u));top:calc(93*var(--u));overflow:hidden;padding-bottom:.08em;font-family:Archivo,sans-serif;font-stretch:100%;font-weight:400;font-size:calc(48.4*var(--u));line-height:1.2;letter-spacing:-.012em;word-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.h1 h1 span,.h1 .body span{display:block}
+.h1 .body{position:absolute;left:calc(1190*var(--u));top:calc(99*var(--u));width:calc(214*var(--u));overflow:hidden;font-size:max(11px,calc(12.6*var(--u)));line-height:1.36;color:rgba(237,227,218,.86)}
+.vcard{position:absolute;left:calc(92*var(--u));top:calc(206*var(--u));width:calc(164*var(--u));height:calc(114*var(--u));border:1px solid rgba(237,227,218,.18);background:#1f1815 url(img/mesa-final.webp) center/cover;overflow:hidden;display:grid;place-items:center}
+.vcard::after{content:"";position:absolute;inset:0;background:rgba(18,17,16,.3)}
+.vcard svg{position:relative;z-index:1;width:max(16px,calc(26*var(--u)))}
+.caps{position:absolute;left:0;right:0;bottom:calc(14*var(--u));height:calc(40*var(--u))}
+.cap{position:absolute;bottom:0;overflow:hidden}
+.cap:nth-child(1){left:calc(37*var(--u))}.cap:nth-child(2){left:calc(411*var(--u))}.cap:nth-child(3){left:calc(786*var(--u))}.cap:nth-child(4){left:calc(1173*var(--u))}
+.mi{display:flex;align-items:center;gap:calc(14*var(--u))}
+.mi b{font-family:Archivo,sans-serif;font-stretch:104%;font-weight:300;font-size:calc(33.3*var(--u));line-height:1}
+.mi span{border-left:1px solid rgba(237,227,218,.4);padding-left:calc(12*var(--u));font-size:max(11px,calc(11.6*var(--u)));line-height:1.3;color:rgba(237,227,218,.82)}
+
+.s2 h2{position:absolute;left:calc(74*var(--u));top:calc(124*var(--u));font-family:Archivo,sans-serif;font-stretch:90%;font-weight:400;font-size:calc(37.7*var(--u));line-height:calc(43*var(--u));text-transform:uppercase}
+.s2 p{position:absolute;left:calc(74*var(--u));top:calc(289*var(--u));width:calc(266*var(--u));font-size:max(11px,calc(14.2*var(--u)));line-height:1.5;color:rgba(237,227,218,.86)}
+.s2 .arrow{position:absolute;left:calc(73*var(--u));top:calc(472*var(--u));display:inline-flex;align-items:center;gap:12px;font-size:max(11px,calc(13*var(--u)));letter-spacing:.06em;text-transform:uppercase}
+.s2 .arrow svg{width:max(24px,calc(26*var(--u)))}
+.cards{position:absolute;left:calc(704*var(--u));top:calc(480*var(--u));display:flex;gap:calc(19*var(--u))}
+.card{position:relative;width:calc(216*var(--u));height:calc(246*var(--u));background:#1f1815;border:1px solid rgba(237,227,218,.12);overflow:hidden}
+.card .img{position:absolute;inset:0;background:center/cover;transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.card:hover .img{transform:scale(1.05)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,17,16,0) 55%,rgba(18,17,16,.7))}
+.card b{position:absolute;z-index:1;left:calc(16*var(--u));bottom:calc(14*var(--u));font-size:max(11px,calc(16.5*var(--u)));font-weight:500;letter-spacing:.02em;text-transform:uppercase}
+.s2 h2,.s2 p,.s2 .arrow,.card{opacity:0}
+.stage.is-s2 .s2 h2,.stage.is-s2 .s2 p,.stage.is-s2 .s2 .arrow,.stage.is-s2 .card{opacity:1}
+.stage.is-s2 .h1{opacity:0}
+.stage.pre .h1>*,.stage.pre header li a,.stage.pre .menu,.stage.pre .fg,.stage.pre .glyphs{opacity:0}
+.stage.pre .plate-h1{transform:scale(1.3)}
+
+@media (max-width:820px),(max-aspect-ratio:1/1){
+  :root{--u:calc(100vw/390);--mb:96px}
+  .shade{background:linear-gradient(180deg,rgba(18,17,16,.9) 0%,rgba(18,17,16,.62) 30%,rgba(18,17,16,.25) 48%,rgba(18,17,16,0) 60%,rgba(18,17,16,.5) 100%)}
+  header{padding:16px 18px 0;flex-wrap:wrap;height:auto}
+  .logo svg{width:42px}
+  header ul{position:static;transform:none;order:3;width:100%;justify-content:space-between;gap:8px;margin-top:4px}
+  header li a{font-size:11px}
+  .glyphs{flex-direction:row;left:18px;top:104px;gap:12px;font-size:13px}
+  .h1 h1{left:18px;right:18px;top:128px;white-space:normal;font-size:min(26px,6.4vw)}
+  .h1 .body{left:18px;top:calc(128px + 3*1.2*min(26px,6.4vw) + 14px);width:min(220px,58vw);font-size:12.5px}
+  .vcard{left:auto;right:18px;top:calc(128px + 3*1.2*min(26px,6.4vw) + 14px);width:min(120px,28vw);height:min(84px,20vw)}
+  .caps{left:18px;right:18px;bottom:16px;height:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .cap{position:static}
+  .mi{gap:10px}.mi b{font-size:22px}.mi span{font-size:11px}
+  .fg{height:calc(100vw*810/1440 + 192px)}
+  .word{top:calc(100vw*452/1440 + 108px)}
+  .s2 h2{left:18px;top:128px;font-size:min(24px,6vw);line-height:1.28}
+  .s2 p{left:18px;top:calc(128px + 3*1.28*min(24px,6vw) + 16px);width:min(330px,calc(100vw - 36px));font-size:12.5px}
+  .cards{left:18px;right:18px;top:auto;bottom:20px;gap:8px}
+  .card{width:calc((100vw - 52px)/3);height:calc((100vw - 52px)/3*246/216)}
+  .card b{font-size:11px}
+  .s2 .arrow{top:auto;bottom:calc(20px + (100vw - 52px)/3*246/216 + 14px);left:18px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="stage pre" id="stage">
+  <img class="plate plate-h1" src="img/hero.webp" alt="Mesa de poker sob luminárias" fetchpriority="high">
+  <img class="plate plate-s2" src="img/lado.webp" alt="" aria-hidden="true">
+  <div class="shade"></div>
+
+  <div class="fg" aria-hidden="true">
+    <div class="word"><span><i>A</i><i>K</i><i>A</i><i>P</i><i>O</i><i>N</i><i>E</i></span></div>
+    <img class="mounds mound-l" src="img/fichas.png" alt="">
+    <img class="mounds mound-r" src="img/fichas.png" alt="">
+  </div>
+
+  <header>
+    <a class="logo" href="#" aria-label="Akapone Poker Clube, início">
+      <svg viewBox="0 0 56 56" fill="none" stroke="#EDE3DA" stroke-width="1.6" aria-hidden="true"><circle cx="28" cy="28" r="26"/><circle cx="28" cy="28" r="21" stroke-width=".8" stroke-dasharray="1.5 3"/><path d="M16 31c3-1 7-1.5 12-1.5s9 .5 12 1.5M19 30l2-9c1-3 4-3 7-1 3-2 6-2 7 1l2 9" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 33c5 2 25 2 30 0" stroke-linecap="round"/><path d="M22 40h12M24 44h8" stroke-linecap="round"/></svg>
+    </a>
+    <ul>
+      <li><a href="#" data-go="1">Clube</a></li>
+      <li><a href="#" data-go="1">Torneios</a></li>
+      <li><a href="#" data-go="1">Cash</a></li>
+      <li><a href="#" data-go="1">Ranking</a></li>
+      <li><a href="https://maps.google.com/?q=R.+F,+45+-+Consil,+Cuiab%C3%A1+-+MT" target="_blank" rel="noopener">Localização</a></li>
+    </ul>
+    <button class="menu" aria-label="Menu" data-go="1"><span></span><span></span></button>
+  </header>
+
+  <div class="glyphs" aria-hidden="true"><span>♠</span><span>♥</span><span>♦</span><span>♣</span><span>✦</span><span>✚</span><span>◆</span></div>
+
+  <section class="h1" aria-label="Início">
+    <h1><span>Seu lugar à mesa, toda semana.</span></h1>
+    <p class="body"><span>Clube de poker estilo home game no Consil, em Cuiabá. Torneios, ranking e mesa com os amigos.</span></p>
+    <a class="vcard" href="https://www.instagram.com/akapone_mt/" target="_blank" rel="noopener" aria-label="Ver os vídeos no Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#EDE3DA" stroke-width="1.4" aria-hidden="true"><path d="M7 4 19 12 7 20Z"/></svg></a>
+    <div class="caps">
+      <div class="cap"><div class="mi"><b>01</b><span>Clube estilo<br>home game</span></div></div>
+      <div class="cap"><div class="mi"><b>02</b><span>Segunda Fun<br>toda semana</span></div></div>
+      <div class="cap"><div class="mi"><b>03</b><span>Quarta Fun<br>no meio da semana</span></div></div>
+      <div class="cap"><div class="mi"><b>04</b><span>Ranking<br>da casa</span></div></div>
+    </div>
+  </section>
+
+  <section class="s2" aria-label="O clube">
+    <h2>Por dentro<br>do clube<br>Akapone.</h2>
+    <p>Mesas cheias, torneio com relógio na tela e mesa final que vira foto no Instagram. O Akapone fica na Rua F, 45, no Consil, e recebe quem joga há anos e quem está começando agora.</p>
+    <a class="arrow" href="https://ig.me/m/akapone_mt" target="_blank" rel="noopener"><svg viewBox="0 0 26 26" fill="none" stroke="#EDE3DA" stroke-width="1.5" aria-hidden="true"><path d="M3 23 23 3M8 3h15v15"/></svg>Reservar lugar no Instagram</a>
+    <div class="cards">
+      <a class="card" href="https://www.instagram.com/akapone_mt/" target="_blank" rel="noopener"><div class="img" style="background-image:url(img/torneio.webp)"></div><b>Torneios</b></a>
+      <a class="card" href="https://www.instagram.com/akapone_mt/" target="_blank" rel="noopener"><div class="img" style="background-image:url(img/mesa-final.webp)"></div><b>Mesa final</b></a>
+      <a class="card" href="https://maps.google.com/?q=R.+F,+45+-+Consil,+Cuiab%C3%A1+-+MT" target="_blank" rel="noopener"><div class="img" style="background-image:url(img/clube.webp)"></div><b>O clube</b></a>
+    </div>
+  </section>
+</main>
+
+<script>
+const S=document.getElementById('stage'), $=q=>S.querySelector(q), $$=q=>[...S.querySelectorAll(q)];
+const QOUT='cubic-bezier(.25,1,.5,1)', COUT='cubic-bezier(.33,1,.68,1)', CIN='cubic-bezier(.32,0,.67,0)';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const an=(el,kf,delay,dur,easing)=>el&&el.animate(kf,{delay,duration:dur,easing,fill:'both'});
+const letters=$$('.word i'), caps=$$('.mi'), mL=$('.mound-l'), mR=$('.mound-r');
+const s2els=[[$('.s2 h2'),0],[$('.s2 p'),100],[$('.s2 .arrow'),100],...$$('.card').map((c,k)=>[c,k*150])];
+let state=0, lock=true;
+
+function entrance(base,full){
+  if(full) an($('.plate-h1'),[{transform:'scale(1.3)'},{transform:'none'}],0,1350,QOUT);
+  an(mR,[{transform:'translateX(45%)'},{transform:'none'}],base,1700,QOUT);
+  an(mL,[{transform:'translateX(-45%)'},{transform:'none'}],base+40,1700,QOUT);
+  if(full){ $$('header li a').forEach((a,k)=>an(a,[{transform:'translateY(-110%)'},{transform:'none'}],100+k*100,300,COUT));
+    an($('.menu'),[{opacity:0},{opacity:1}],530,200,'linear');
+    an($('.glyphs'),[{opacity:0,transform:'translateX(10px)'},{opacity:1,transform:'none'}],600,400,COUT); }
+  an($('.h1 h1 span'),[{transform:'translateY(-100%)'},{transform:'none'}],base+390,950,COUT);
+  an($('.h1 .body span'),[{transform:'translateY(100%)'},{transform:'none'}],base+450,900,COUT);
+  an($('.vcard'),[{opacity:0},{opacity:1}],base+570,260,'linear');
+  [0,100,270,240,200,370,300].forEach((d,k)=>an(letters[k],[{opacity:0,transform:'translateY(.06em)'},{opacity:1,transform:'none'}],base+630+d,450,COUT));
+  [730,870,970,1000].forEach((d,k)=>an(caps[k],[{transform:'translateY(100%)'},{transform:'none'}],base+d,220,COUT));
+}
+// curva da referência: deslize constante e depois assentamento exponencial
+const f=t=>t<.47?1-1.506*t:.293*Math.exp(-(t-.47)/.232);
+const curve=(inv)=>Array.from({length:55},(_,k)=>{const t=k/54*1.8; let o=k===54?0:f(t); if(inv) o=1-o; return {transform:`translateY(${o*innerHeight}px)`,offset:k/54}});
+function settle(){ document.getAnimations().forEach(a=>{try{a.commitStyles()}catch(e){} a.cancel()}); }
+
+function camera(forward,delay){ // substitui o vídeo da câmera: zoom e passagem entre as duas cenas
+  const h=$('.plate-h1'), s=$('.plate-s2');
+  if(forward){ an(h,[{transform:'none',filter:'blur(0)'},{transform:'scale(1.25) translateX(-6%)',filter:'blur(6px)'}],delay,1700,COUT);
+    an(s,[{opacity:0,transform:'scale(1.2) translateX(6%)'},{opacity:1,transform:'none'}],delay+300,1400,COUT); }
+  else { an(s,[{opacity:1,transform:'none'},{opacity:0,transform:'scale(1.2) translateX(6%)'}],delay,1400,COUT);
+    an(h,[{transform:'scale(1.25) translateX(-6%)',filter:'blur(6px)'},{transform:'none',filter:'blur(0)'}],delay+200,1500,COUT); }
+}
+function go(to){
+  if(lock||to===state) return; lock=true; settle();
+  if(RM){ state=to; S.classList.toggle('is-s2',to===1); $('.plate-s2').style.opacity=to; $('.fg').style.opacity=1-to; lock=false; return; }
+  if(to===1){
+    an($('.h1 h1 span'),[{transform:'none'},{transform:'translateY(-100%)'}],0,280,CIN);
+    an($('.h1 .body span'),[{transform:'none'},{transform:'translateY(100%)'}],50,250,CIN);
+    caps.forEach((c,k)=>an(c,[{transform:'none'},{transform:'translateY(100%)'}],k*20,260,CIN));
+    an($('.vcard'),[{opacity:1},{opacity:0}],350,130,'linear');
+    const D=$('.fg').getBoundingClientRect().bottom-$('.word').getBoundingClientRect().top+8;
+    letters.forEach((l,k)=>an(l,[{transform:'none'},{transform:`translateY(${D}px)`}],k*65,450,CIN));
+    an(mL,[{transform:'none'},{transform:'translateX(-51%)'}],20,560,CIN);
+    an(mR,[{transform:'none'},{transform:'translateX(51%)'}],150,450,CIN);
+    s2els.forEach(([el,lag])=>{el.style.opacity=1; an(el,curve(false),180+lag,1800,'linear')});
+    camera(true,550);
+    setTimeout(()=>{S.classList.add('is-s2');state=1;lock=false},2300);
+  } else {
+    S.classList.remove('is-s2');
+    const rev=[100,0,0,300,150,0];
+    s2els.forEach(([el],k)=>an(el,curve(true),rev[k],1800,'linear'));
+    camera(false,200);
+    entrance(800,false);
+    setTimeout(()=>{s2els.forEach(([el])=>el.style.opacity='');state=0;lock=false},2300);
+  }
+}
+addEventListener('wheel',e=>{e.preventDefault(); if(Math.abs(e.deltaY)>4) go(e.deltaY>0?1:0)},{passive:false});
+let ty=null; addEventListener('touchstart',e=>ty=e.touches[0].clientY,{passive:true});
+addEventListener('touchmove',e=>{e.preventDefault(); if(ty==null) return; const dy=ty-e.touches[0].clientY; if(Math.abs(dy)>30){go(dy>0?1:0);ty=null}},{passive:false});
+addEventListener('keydown',e=>{ if(['ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();go(1)} if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(0)} });
+$$('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(1)}));
+
+let started=false;
+function start(){ if(started) return; started=true; S.classList.remove('pre'); if(RM){lock=false;return} requestAnimationFrame(()=>requestAnimationFrame(()=>{entrance(0,true); setTimeout(()=>lock=false,1450)})); }
+Promise.all([document.fonts.ready,$('.plate-h1').decode().catch(()=>{}),mL.decode().catch(()=>{})]).then(start);
+setTimeout(start,2500);
+</script>
+</body>
+</html>
